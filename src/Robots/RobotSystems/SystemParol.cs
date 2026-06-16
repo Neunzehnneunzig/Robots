@@ -20,7 +20,7 @@ public class SystemParol : CobotSystem
         if (program.Code is null)
             throw new InvalidOperationException("Program code was not generated.");
 
-        string filePath = Path.Combine(folder, $"{program.Name}.txt");
+        string filePath = Path.Combine(folder, $"{program.Name}.py");
         var code = program.Code[0][0];
         File.WriteAllText(filePath, string.Join("\n", code));
     }
