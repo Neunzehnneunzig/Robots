@@ -8,7 +8,7 @@ public interface IPostProcessor
     List<List<List<string>>> GetCode(RobotSystem system, Program program);
 }
 
-public enum Manufacturers { ABB, KUKA, UR, Staubli, FrankaEmika, Doosan, Fanuc, Igus, Jaka, All };
+public enum Manufacturers { ABB, KUKA, UR, Staubli, FrankaEmika, Doosan, Fanuc, Igus, Jaka, Parol, All };
 
 public record DefaultPose(Plane[][] Planes, Mesh[][] Meshes);
 record SystemAttributes(string Name, string? Controller, IO IO, Plane BasePlane, IPostProcessor? PostProcessor);
