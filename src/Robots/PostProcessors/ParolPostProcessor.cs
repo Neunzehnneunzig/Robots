@@ -52,7 +52,17 @@ class ParolPostProcessor : IPostProcessor
         {
             var programTarget = systemTarget.ProgramTargets[0];
             var target = programTarget.Target;
-            var j = systemTarget.Joints;
+
+            // 2.1.0: an unreachable target has no kinematic solution -> Joints throws.
+            // Degrade gracefully (the program already reports the range/reach error).
+            double[]? j = null;
+            try { j = systemTarget.Joints; } catch { }
+            if (j is null && target is JointTarget jtCommanded) j = jtCommanded.Joints;
+            if (j is null)
+            {
+                moves.Add($"{I}# (target skipped: no kinematic solution - see program errors)");
+                continue;
+            }
             int cnt = Min(n, j.Length);
             double dur = systemTarget.DeltaTime > 1e-6 ? systemTarget.DeltaTime : 2.0;
 
