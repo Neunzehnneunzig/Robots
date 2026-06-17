@@ -68,7 +68,8 @@ class ParolPostProcessor : IPostProcessor
             if (target is CartesianTarget ct && ct.Motion == Motions.Linear)
             {
                 var plane = ct.Plane;
-                plane.Orient(ref target.Frame.Plane);
+                var framePlane = target.Frame.Plane;   // 2.1.0: Frame.Plane is init-only, copy before ref
+                plane.Orient(ref framePlane);
                 plane.InverseOrient(ref system.BasePlane);
                 var e = GeometryUtil.PlaneToEulerXYZ(plane);
                 string pose = $"[{e.A1:0.###}, {e.A2:0.###}, {e.A3:0.###}, " +
