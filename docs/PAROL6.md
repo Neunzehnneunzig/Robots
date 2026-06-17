@@ -51,6 +51,22 @@ Each program target → one PAROL6-python-API call:
 `Save Program` writes `<Name>.py`; run it with `python <Name>.py` (simulator),
 `--stream` (servo), or `--real` (hardware — deliberate).
 
+## Validation (FK/IK)
+
+The `Parol` kinematics are cross-validated against an **independent** implementation —
+PAROL6-python-API's `DryRunRobotClient` (Pinocchio over the PAROL6 URDF), fully offline,
+over 50 random in-limit configs:
+
+- **FK** agrees to **~1 µm / 3×10⁻⁵°** (float64 noise) up to a *constant* flange-frame
+  transform — the two models compute the same kinematics.
+- **IK** round-trip (`FK→pose→IK→FK`) is exact (sub-µm), 0 solver errors over 50.
+
+The constant flange-frame offset (visose `Planes[last]` vs the URDF flange:
+`[-45.25, 0, -25.8] mm`, `[180, 0, 180]°`) means **`move_j` joint export is exact**, but
+**`move_l` Cartesian export must reconcile this offset** (bake it into the `Parol` tool /
+postprocessor) before driving Cartesian moves on hardware. Details + scripts:
+`PAROL6_Tier2/validation/VALIDATION.md` on the author's bench.
+
 ## Build / install
 
 The repo pins .NET 10; this fork builds on SDK 9 with `LangVersion=preview` (for the
